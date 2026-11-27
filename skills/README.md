@@ -1,8 +1,8 @@
 # Skills store (Supabase-connector content operations)
 
-> Внешние скиллы и ревьюеры-агенты (подмножество ECC для нашего стека) — отдельно: [ecc/README.md](ecc/README.md).
-> **Мета** (общие правила всех проектов — как планируем и общаемся) — отдельно: [meta/README.md](meta/README.md).
-> Процесс агента для крупных фаз (подмножество Superpowers, подключается по уровням) — отдельно: [superpowers/README.md](superpowers/README.md).
+> Внешние скиллы и ревьюеры-агенты (подмножество ECC), **мета-скиллы** (`meta-planning`, `superpowers-routing`) и подмножество
+> Superpowers с 2026-11-27 живут в **Agent Kit** (`My Drive/Agent Kit/`, плагины `kit-core`, `kit-dev`, `kit-seo`); здесь остались
+> только content-ops скиллы. Источники — `CATALOG.md` Agent Kit.
 
 Canonical, version-controlled home for the **content-ops skills** — operating
 manuals for the claude.ai agent that edits each site's content through the

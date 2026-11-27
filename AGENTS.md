@@ -6,7 +6,7 @@
 - `avocado.kiss/` — culinary recipe magazine (Next.js 16 App Router + Supabase)
 - `urban.gardener/` — houseplant-care journal + curated plant/product catalog (Next.js 16 App Router + Supabase); phases 0–6 accepted and deployed to the temporary URL https://urban-gardener.vercel.app (noindex until Phase 9); Phase 7 (Newsletter + Contact) planned
 - `web.admin/` — multi-site admin panel for managing site content (Vite + React SPA + Supabase)
-- `agent-kit/` — reusable Claude Code plugin: `researcher`, `security-auditor`, `qa-runner`, `docs-writer` + PreToolUse safety guard; roles and triggers in the root `AGENTS.md` → "Agent orchestration"
+- Shared agents, skills and the safety guard come from **Agent Kit** (`My Drive/Agent Kit/`, repo `nowmdr/agent-kit`, plugins `kit-core`, `kit-security`, `kit-dev`, `kit-seo`); moved out of this workspace 2026-11-27. Roles, triggers and this workspace's settings for them — root `AGENTS.md` → "Agent orchestration" and «Источники и настройки Agent Kit»
 
 ## Documentation index
 Read these files only when the task requires it:
@@ -37,10 +37,10 @@ Read these files only when the task requires it:
 | External image re-hosting (concept, not implemented) | platform-docs/methodology/external-image-rehosting.md | Considering fixing unoptimized Amazon/Unsplash image weight on a site |
 | Оценка Superpowers и замеры процесса (токены, качество, правки; скрипты для повтора) | platform-docs/methodology/superpowers-evaluation-2026-10.md, methodology/process-metrics/README.md | Решение, как вести фазы (один этап — один чат, impl-план, ревьюеры); повторный замер после изменений процесса |
 | Per-repo GitHub account (SSH setup) | platform-docs/methodology/github-account-per-repo.md | Moving a repo to a different GitHub account (Vercel Hobby plan limits), setting up push access locally |
-| ECC subset (external skills + reviewers) | platform-docs/skills/ecc/README.md | Choosing which skill/reviewer agent to use for React, a11y, DB migrations, SEO; adding or updating vendored skills |
+| ECC skills + layer reviewers (now in Agent Kit `kit-dev` / `kit-seo`) | root AGENTS.md → «Внешние скиллы и ревьюеры», «Layer reviewers»; Agent Kit `CATALOG.md` | Choosing which skill/reviewer agent to use for React, a11y, DB migrations, SEO; vendored skills are updated only in Agent Kit |
 | Backlog (находки по ходу: баги соседних проектов, идеи фич) | platform-docs/backlog/README.md | Нужно записать находку, не раздувая фазу; посмотреть, что отложено |
 | Фаза Y — чистка тестов и тесты на локальной БД (ОТЛОЖЕНА владельцем 2026-10-20; план и спека готовы) | platform-docs/sites/workspace/plans/2026-10-20-phase-y-test-overhaul.md, backlog/B-021-phase-y-test-overhaul-deferred.md | Владелец говорит «Планируем/Начинаем фазу Y», просит убрать/переписать тесты или поднять тестовую БД |
-| **Мета** (общие правила всех проектов: планирование, вопросы, старт/приёмка фазы, Фаза X) | platform-docs/skills/meta/README.md, skills/meta/meta-planning/SKILL.md | Любое планирование фазы/фичи, вопросы владельцу, старт «Начинаем фазу N», приёмка, итоговая проверка |
+| **Мета** (общие правила всех проектов: планирование, вопросы, старт/приёмка фазы, Фаза X) | скилл `meta-planning` (Agent Kit `kit-core`) и `superpowers-routing` (`kit-dev`); пути этого воркспейса — root AGENTS.md «Источники и настройки Agent Kit» | Любое планирование фазы/фичи, вопросы владельцу, старт «Начинаем фазу N», приёмка, итоговая проверка |
 | Connector content-ops skills | platform-docs/skills/README.md | Loading/editing the claude.ai content-ops skills (per-site content editing) |
 
 ## Workflow rules
