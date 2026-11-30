@@ -15,6 +15,7 @@ Resume phrase: «Продолжаем фазу S» — read this file, continue 
 | S4b | 0036 APPLIED 2026-11-30 (anon reads enabled=true/days=30); /contact excluded by orchestrator; review fixes (16 items) sent to implementer A | avocado.kiss, web.admin | running |
 | S5b | review fixes (picker exclude in Auto, preview-failed note, unused-source warn) sent to implementer B | urban.gardener, web.admin | running |
 | R+Q | Reviews done (no open CRITICAL/HIGH; a11y re-review after HIGH fixes clean; final MEDIUM focus-timing fix by orchestrator). QA green: avocado 405 tests, urban 1146, admin 1437; build+lint 0 in all. 390/1280 px checked on Avocado (recipe, home, popup, footer block) | — | done |
+| DONE | Docs cfa9ac6 (platform-docs main, pushed). Commits: avocado 690f02a 1e07dec 73a0000; urban 7bed44a 7789053; admin 7c3960a b605201 eef9f0a — feat/phase-s pushed to origin in all three (not merged). Next: «Принимаем фазу S» (opus) | — | done |
 | M | Apply migrations 0036 (avocado_kiss), 0042 (urban_gardener) via MCP + verify anon reads | — | pending (main thread) |
 | R | Layer reviewers: react-reviewer ×3 repos, a11y-architect (popup), security-auditor + database-reviewer (migrations), silent-failure-hunter (urban lib/home, admin lib) | — | pending |
 | Q | qa-runner build+lint+test ×3 repos; 390/1280 px check | — | pending |
