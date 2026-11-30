@@ -18,7 +18,7 @@
 | Слоган | *Urban Soul of Plants* (в референсе — как название, теперь слоган) |
 | Подзаголовок референса | «A journal of houseplant care» |
 | Язык UI | только английский |
-| Домен | неизвестен; до решения — временный `*.vercel.app` |
+| Домен | https://www.urbansoulofplants.com (`urbansoulofplants.com` → 308 на `www`; подключён 2026-11-30) |
 | Slug в админке (`sites.ts`) | `urban-gardener` |
 | Репозиторий / папка | `urban.gardener/` (GitHub-аккаунт `eugeniuszlipko`) |
 | Postgres-схема / бакет | `urban_gardener` / `urban-gardener-photos` (Supabase-проект base-one) |
@@ -35,9 +35,9 @@
 |---|---|
 | GitHub | `eugeniuszlipko/urban-gardener`, remote `git@github-avocado:eugeniuszlipko/urban-gardener.git`, ветка `main` |
 | Vercel | team `cozy-corner` (Hobby), проект `urban-gardener`, Git привязан, пуш в `main` → автодеплой (~30 с) |
-| Временный URL | https://urban-gardener.vercel.app (публичный алиас; ссылки вида `…-<hash>-cozy-corner.vercel.app` закрыты Vercel-защитой деплоев) |
-| Env (production) | `NEXT_PUBLIC_SITE_URL` = временный URL (читает `lib/site-url.ts`); `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (production + preview) |
-| Индексация | `robots: noindex` в `app/layout.tsx` — **снять в Фазе 9** |
+| Боевой URL | https://www.urbansoulofplants.com (подключён 2026-11-30; временный алиас https://urban-gardener.vercel.app); GA4 `G-SWN76NL9DK` (в `site_settings.ga_measurement_id`, за согласием) |
+| Env (production) | `NEXT_PUBLIC_SITE_URL=https://www.urbansoulofplants.com` (читает `lib/site-url.ts`), `ALLOW_INDEXING=true` (только Production); `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SECRET_KEY`, ключи Turnstile |
+| Индексация | включена на Production с 2026-11-30 (`ALLOW_INDEXING=true`: `index, follow`, открыт `/robots.txt` + `Sitemap`); Preview-деплои закрыты кодом |
 | Supabase | проект base-one; схема `urban_gardener` и бакет `urban-gardener-photos` созданы (Фаза 2B). ⚠️ Схему нужно добавить в **Exposed schemas** (Data API) — ручной шаг |
 | CLI | Vercel CLI залогинен у агента (`vercel whoami`); всегда передавать `--scope cozy-corner`. `vercel git connect` не понимает SSH-алиас — на время вызова ставить https-remote |
 | `npm install` с нуля | падает (`edgesOut`); lock-файл взят у `avocado.kiss` — не удалять `package-lock.json` |
