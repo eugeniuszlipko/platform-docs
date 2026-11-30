@@ -36,9 +36,9 @@
 | 4 | **Home** (сборка из статей и товаров) | Pages → Homepage | [x] принято 2026-10-16 ([план](2026-10-16-phase-4-home.md)) |
 | 5 | Статичные страницы: About, Privacy, Terms, настройки сайта, шапка | Pages | [x] принято 2026-10-17 ([план](2026-10-16-phase-5-static-pages.md)) |
 | 6 | **Search** по реальной БД | — | [x] принято 2026-10-17 ([план](2026-10-17-phase-6-search.md)) |
-| 7 | **Newsletter** + **Contact** (форма принимает сообщения, D38) | Subscribers, Messages, Pages → Contact | [ ] план ждёт утверждения ([план](2026-10-17-phase-7-newsletter-contact.md)) |
-| 8 | SEO, cookie-баннер, GA4, sitemap/robots, **Preview** | — | [ ] |
-| 9 | Запуск: домен, финальные тексты, чек-лист | — | [ ] |
+| 7 | **Newsletter** + **Contact** (форма принимает сообщения, D38) | Subscribers, Messages, Pages → Contact | [x] принято 2026-10-19 ([план](2026-10-17-phase-7-newsletter-contact.md)) |
+| 8 | SEO, cookie-баннер, GA4, sitemap/robots, **Preview** | — | [x] принято 2026-10-19 ([план](2026-10-19-phase-8-consent-preview-seo.md)) |
+| 9 | Запуск: домен, финальные тексты, чек-лист | — | [~] запущено live 2026-11-30 (домен, индексация, GA4, GSC — D47) |
 
 Media (бакет `urban-gardener-photos`, менеджер фото) подключается в админке на
 фазе 2 — первым, потому что обложки нужны уже статьям.
@@ -232,12 +232,12 @@ affiliate-disclosure. Откладывается сущность «Растен
 ## Фаза 9 — Запуск
 
 - [ ] 9.0 Удалить/закрыть стенд `/design` (временный, публичный noindex)
-- [ ] 9.0a Favicon/иконка и og:image по умолчанию: агент рисует первую версию, владелец меняет её **из админки** (поля в Site settings, Storage; миграция + два репо, уровень 3) — [B-009](../../../backlog/B-009-admin-favicon-og-image.md), решение владельца 2026-10-19. Запуск на urban-gardener.vercel.app, домен — позже отдельным шагом
-- [ ] 9.1 Домен (когда определён): Vercel Domains, `NEXT_PUBLIC_SITE_URL`, `frontendUrl` в `sites.ts`, Turnstile-хостнеймы, e-mail контактов
-- [ ] 9.2 Финальные тексты (Privacy/Terms, About, контакты, соцссылки вместо `instagram.com` и т.п.)
+- [x] 9.0a Favicon/иконка и og:image по умолчанию: реализовано в Фазе L (2026-11-04, D41–D42, [B-009](../../../backlog/B-009-admin-favicon-og-image.md))
+- [x] 9.1 Домен (2026-11-30, D47): https://www.urbansoulofplants.com (`urbansoulofplants.com` → 308 на `www`), Vercel `NEXT_PUBLIC_SITE_URL=https://www.urbansoulofplants.com`, `frontendUrl` в `web.admin/src/config/sites.ts` (`bd4bc2f`), домен добавлен в хостнеймы Cloudflare Turnstile
+- [ ] 9.2 Финальные тексты (Privacy/Terms, About, контакты, соцссылки вместо `instagram.com` и т.п., ссылка подвала `/articles?level=beginner`)
 - [ ] 9.3 Lighthouse на боевом домене (прогон build/lint/test/e2e, a11y, 404, мобильные — уже в Фазе X)
-- [ ] 9.4 Ввести GA4 ID и токен GSC в админке (Site settings → Analytics), `ALLOW_INDEXING=true` в Vercel Production (снимает `noindex` и открывает `robots.txt`), sitemap в Google Search Console (вручную)
-- [ ] 9.5 Документация: финальный `sites/urban-gardener.md`, `database/schema.md` (раздел urban_gardener), `admin-panel/status.md`, скилл `urban-gardener-content-ops`
+- [x] 9.4 Аналитика, Search Console и индексация (2026-11-30, D47): GA4 ID `G-SWN76NL9DK` сохранён в админке (Site settings → Analytics), `ALLOW_INDEXING=true` включён в Vercel Production (снят `noindex`, открыт `/robots.txt` с `Sitemap: https://www.urbansoulofplants.com/sitemap.xml`), Google Search Console подтверждена автоматически через связь с аккаунтом Google Analytics, `sitemap.xml` передан админу для отправки в раздел Sitemaps
+- [ ] 9.5 Документация: `sites/urban-gardener.md` обновлён (D47); остаются `database/schema.md` (раздел urban_gardener), `admin-panel/status.md`, скилл `urban-gardener-content-ops`
 
 ---
 

@@ -1,6 +1,6 @@
 # Сайты — обзор мультисайт-платформы
 
-> Last updated: 2026-07-17 | Source project: cozycorner + web.admin (docs/multisite-migration.md)
+> Last updated: 2026-11-30 | Source project: cozycorner + web.admin (docs/multisite-migration.md)
 
 ## Модель
 
@@ -34,8 +34,9 @@
   (контракт — [../database/schema.md](../database/schema.md) §4).
 - SEO-посты (`post_type='seo'`): скрыты из лент/поиска, доступны по прямому URL,
   включены в sitemap; **без cloaking** (редиректы/UA-логика/noindex запрещены).
-- **Аналитика — только за согласием.** GA4 есть на cozycorner (`G-7CZ6DW45ED`) и
-  avocado.kiss (`G-RT7QVR7EJ4`); компонент `GoogleAnalytics` грузит gtag лишь после
+- **Аналитика — только за согласием.** GA4 есть на cozycorner (`G-7CZ6DW45ED`),
+  avocado.kiss (`G-RT7QVR7EJ4`) и urban.gardener (`G-SWN76NL9DK`, из
+  `site_settings.ga_measurement_id`); компонент `GoogleAnalytics` грузит gtag лишь после
   «Accept» в cookie-баннере (`lib/consent.ts`), иначе — ни одного запроса к Google.
   Любой новый необязательный скрипт — через тот же гейт, а Privacy Policy сайта
   обновляется в том же изменении. Новому сайту: баннер + `consent.ts` + `GoogleAnalytics`
