@@ -21,3 +21,4 @@ Resume phrase: «Продолжаем фазу S» — read this file, continue 
 | Q | qa-runner build+lint+test ×3 repos; 390/1280 px check | — | pending |
 | D | docs-writer: decision logs, schema docs, phase-x-checklist, plan status | platform-docs | pending |
 | G | git-operator: commits on feat/phase-s (3 repos) + docs on platform-docs main | — | pending |
+| PROD | 2026-11-30 owner «закоммить и запуш… на живых сайтах»: feat/phase-s fast-forwarded into main and pushed in avocado.kiss (73a0000), urban.gardener (7789053), web.admin (eef9f0a) → Vercel prod | — | done |
