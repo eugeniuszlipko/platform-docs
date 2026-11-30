@@ -167,6 +167,13 @@
   статический сегмент перед `pages/:pageId`).
 - Сайт: соцсети читаются в `app/layout.tsx` (`fetchSiteSettings` + `buildSocials`) и
   идут в Header/MobileMenu/Footer; тексты футера — `fetchFooterSettings`. `revalidate=60`.
+- **Фаза S (2026-11-30, миграция 0036) — окно подписки.** В секции Newsletter два поля: переключатель
+  «Show subscribe popup» (`site_settings.newsletter_popup_enabled`, по умолчанию вкл) и «Once every N days»
+  (`site_settings.newsletter_popup_days`, целое 1–365, по умолчанию 30). Оба читаются и пишутся в
+  `src/lib/avocadoSiteSettings.ts` (колонки `site_settings`). Поведение окна на сайте —
+  [../sites/avocado-kiss.md](../sites/avocado-kiss.md) §11.1.
+- **Сохранение:** `updateAvocadoSiteSettings` и `updateAvocadoFooter` бросают ошибку, если строка не обновлена
+  (0 строк) — раньше такой Save мог пройти молча.
 
 ## 9. Статические страницы — Avocado Kiss (редактор по slug)
 

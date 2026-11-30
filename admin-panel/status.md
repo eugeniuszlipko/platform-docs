@@ -555,3 +555,13 @@ sitemap; ответы отдаются с `cache-control: private, no-store`; к
 - Защита от усечения точная: загрузчики берут `{ count: 'exact' }`, `assertNotTruncated(rows, count, what)` бросает ошибку при отсутствии count или `rows < count` (раньше — эвристика 1000 строк). Cozy/Avocado-загрузчики списков пока без неё — [B-027](../backlog/B-027-admin-cozy-avocado-loaders-truncation-guard.md).
 - Редактор статьи Urban: янтарная плашка, если блоки/элементы списка не прочитались (`getUgArticle` → `repaired`). Выборщики (Urban: автор, уровень, темы, бренд, категории; Cozy/Avocado: комбобокс таксономий и чипы категорий) при ошибке загрузки показывают «Couldn't load <thing>.» + Retry, выбранные значения не сбрасываются.
 - Каркас (B-006, пункты 2–3): токены `--ring`/`--sidebar-ring` — светлая `oklch(0.27 0 0)`, тёмная `oklch(0.8 0 0)` (`src/components/ui` не менялся); заголовок вкладки `<Page> · <Site> · Admin` на каждом маршруте; при смене маршрута фокус на `h1` (или `main`), если пользователь уже не поставил фокус сам. Пункт 1 (reflow 320 px) снят владельцем: мобильная админка не нужна.
+
+## Фаза S: полировка Avocado, окно подписки, «This week's read» Auto, alt в статьях Urban (2026-11-30)
+
+Статус: исполнена 2026-11-30, **ждёт приёмки владельца** (план — [avocado-kiss/plans/2026-11-30-phase-s-avocado-urban-polish.md](../sites/avocado-kiss/plans/2026-11-30-phase-s-avocado-urban-polish.md)).
+Изменения в web.admin:
+- **Avocado** → Pages → «Footer & socials»: переключатель «Show subscribe popup» и поле «Once every N days» (1–365) — [pages.md](pages.md) §8. Сохранение настроек сайта и футера бросает ошибку, если не обновлено ни одной строки.
+- **Urban** → Pages → Homepage: Auto/Manual у «This week's read»; в Auto видна предпросмотр статьи сайта, ручная карточка сохраняется и только для чтения — [home-urban-gardener.md](home-urban-gardener.md) §2.
+- **Urban** → статья: alt блока-картинки необязателен («Alt text (optional)») — [articles-urban-gardener.md](articles-urban-gardener.md).
+
+Миграции: avocado 0036 и urban 0042 применены 2026-11-30 ([../database/schema.md](../database/schema.md) §9–§10). Состояние коммитов и выкладки web.admin в этом документе не записано — TODO: указать после приёмки.

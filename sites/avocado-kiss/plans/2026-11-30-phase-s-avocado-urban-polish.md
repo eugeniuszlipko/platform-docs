@@ -1,5 +1,5 @@
 # Avocado Kiss + Urban Gardener — Фаза S: полировка главной, окно подписки, «This week's read» авто, картинки без alt
-> Статус: УТВЕРЖДЁН 2026-11-30
+> Статус: исполнена 2026-11-30, ждёт приёмки
 > Техническая спека (для агента): [../specs/2026-11-30-phase-s-avocado-urban-polish-spec.md](../specs/2026-11-30-phase-s-avocado-urban-polish-spec.md)
 
 ## 1. Коротко

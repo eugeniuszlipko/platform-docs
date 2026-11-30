@@ -714,6 +714,12 @@ references, trigger on avocado_kiss.site_settings from authenticated` и уни�
 `site_settings_singleton` (`((true))`) — ровно одна строка. Остальная схема avocado и cozycorner
 с лишними правами — в [B-004](../backlog/README.md).
 
+**Окно подписки (миграция 0036, Фаза S, применена 2026-11-30).** Новые колонки:
+`newsletter_popup_enabled boolean not null default true` и `newsletter_popup_days integer not null default 30`
+(CHECK 1–365). Анон читает их через табличный `SELECT` (0016); записывает админ прямым `update` под RLS
+«Admin write site_settings» (`is_admin()`). Правится в web.admin → Avocado Kiss → «Footer & socials»
+([../admin-panel/pages.md](../admin-panel/pages.md) §8).
+
 ### media — метаданные загруженных файлов
 
 По образцу cozycorner: источник истины для медиа-менеджера (не Storage).
@@ -956,6 +962,8 @@ charred greens); текст «Test» (1 рецепт) не переносилс�
 
 · **0035 pages_hero_mode** — Фаза Q (B-028): `pages.hero_mode` (см. `pages` в §9); строка `home` переведена в `'auto'`. Применена к проду 2026-11-20.
 
+· **0036 newsletter_popup_settings** — Фаза S (S4), применена 2026-11-30: `site_settings.newsletter_popup_enabled` / `newsletter_popup_days` (см. `site_settings` выше). Проверка под anon: читаются `enabled=true`, `days=30`.
+
 Ручной шаг после 0001: схема `avocado_kiss` добавлена в **Exposed schemas**
 (готово). Картинки-заглушки для сида загружаются в бакет отдельным шагом
 (не миграцией).
@@ -1011,6 +1019,10 @@ charred greens); текст «Test» (1 рецепт) не переносилс�
 - `save_article`, `publish_due_content`, `save_home_page` обновлены 0040 (`save_home_page` принимает `journal_mode`, `shop_mode`, `shop_limit`).
 - **Levels:** таблица `levels` и `articles.level_id` удалены 0041 (**применена** 2026-11-20 после выкладки сайта и админки): обновляет `search_content` (без join `levels`), `save_article`, `reorder_positions` (без `levels`), восстанавливает FK. Упоминания `levels`/`level_id` в таблице и списке миграций выше — состояние до 0041.
 
+**Фаза S (2026-11-30; миграция 0042, применена 2026-11-30) — изменения таблиц выше:**
+- `pages`: + `featured_mode` (`text not null default 'manual'`, check `auto|manual`); режим «This week's read» на главной, строка `home` (см. D46 в [../sites/urban-gardener.md](../sites/urban-gardener.md) §2).
+- `save_home_page` принимает ключ `featured_mode` в `p_page`; отсутствующий ключ = значение не меняется.
+
 ### Миграции репозитория urban.gardener
 
 · **0001 urban_gardener_schema** — схема, гранты и default privileges, бакет `urban-gardener-photos` (публичное чтение; запись/изменение/удаление — `is_admin()`).
@@ -1044,6 +1056,8 @@ charred greens); текст «Test» (1 рецепт) не переносилс�
 · **0036 site_settings_brand** — Фаза L (B-009), применена к `base-one` 2026-11-04 (с подтверждения владельца). `site_settings` + 7 nullable-колонок бренда (см. строку `site_settings` выше), CHECK-и `site_settings_brand_path_fmt`, `site_settings_logo_group`, `site_settings_icon_group`. Права и `save_site_settings` не менялись. **Порядок выкладки: 0036 применяется ДО кода** — сайт читает `site_settings` явным списком колонок, без новых колонок сборка/ISR падает.
 · **0039 reorder_positions_lock_order** — Фаза O (B-011 + B-012), применена к `base-one` 2026-11-19. RPC `urban_gardener.reorder_positions` (`topics`, `levels`, `shop_categories`, `brands`), `save_article` дополнительно блокирует свой уровень, `save_product` — свой бренд (`for key share`), `revoke maintain` на всех таблицах схемы (подробности — §3).
 · **0040 phase_r** — Фаза R, **применена** (см. блок «Фаза R» выше). **0040a defer_linked_article_fk** — **применена**: снят FK `article_blocks_linked_article_id_fkey`. **0041 drop_levels** — **применена** 2026-11-20 (после выкладки сайта и админки): levels удалены, FK `article_blocks_linked_article_id_fkey` возвращён.
+· **0042 featured_mode** — Фаза S (S5), применена 2026-11-30: колонка `pages.featured_mode` (по умолчанию `manual`, видимых изменений на сайте нет) и `save_home_page` с ключом `featured_mode`.
+
 · **0003 seed_articles** — сид из референса (D15): автор Anna Sokolova (Senior editor), 4 уровня (Beginner/Easy/Medium/Essential), 9 тем,
   10 статей (13 связей статья↔тема, 80 блоков). Тела девяти статей, кроме «How to tell when a plant needs water…», — **черновики агента**,
   владелец переписывает их в админке до запуска. Картинки — внешние Unsplash-URL референса (перезалив в Storage — Фаза 9,
